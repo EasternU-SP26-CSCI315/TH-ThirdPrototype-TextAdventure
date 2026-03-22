@@ -1,0 +1,218 @@
+[gd_scene load_steps=20 format=3 uid="uid://ittcadmyqm8"]
+
+[ext_resource type="Script" uid="uid://bxm6v1dit5w7v" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://c688nq8fsmev7" path="res://story_scripts/story_node.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cgyk67vv44138" path="res://story_scripts/choice.gd" id="2_0xm2m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7dm0k"]
+font_size = 32
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_h2yge"]
+
+[sub_resource type="Resource" id="Resource_h2yge"]
+script = ExtResource("2_0xm2m")
+label = "Open your laptop and check discord"
+go_to = NodePath("discord")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_1bvp3"]
+script = ExtResource("2_0xm2m")
+label = "Check your phone"
+go_to = NodePath("../Phone")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_0xm2m"]
+script = ExtResource("2_0xm2m")
+label = "Click the link"
+go_to = NodePath("open link")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_lquwl"]
+script = ExtResource("2_0xm2m")
+label = "Click the button"
+go_to = NodePath("../../../../invite")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_7mycd"]
+script = ExtResource("2_0xm2m")
+label = "Close laptop and go back to sleep"
+go_to = NodePath("../../../end_bad")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("2_0xm2m")
+label = "Return"
+go_to = NodePath("../start")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_5vw27"]
+script = ExtResource("2_0xm2m")
+label = "Messages"
+go_to = NodePath("Messages")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_kek77"]
+script = ExtResource("2_0xm2m")
+label = "Email"
+go_to = NodePath("Email")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_4c57u"]
+script = ExtResource("2_0xm2m")
+label = "Sleep"
+go_to = NodePath("../../end_bad")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_w48qg"]
+script = ExtResource("2_0xm2m")
+label = "Go check out discord"
+go_to = NodePath("../../start/discord")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_vivmo"]
+script = ExtResource("2_0xm2m")
+label = "Ignore and go back to sleep"
+go_to = NodePath("../../end_bad")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+script = ExtResource("2_0xm2m")
+label = "Restart"
+go_to = NodePath("../start")
+condition = ""
+do = "set has_key false"
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("2_0xm2m")
+label = "Go to school"
+go_to = NodePath("../Nodes/end_good")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_ycdy4"]
+script = ExtResource("2_0xm2m")
+label = "ignore and go back to sleep"
+go_to = NodePath("../Nodes/end_bad")
+condition = ""
+do = ""
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h2yge")
+start_node = NodePath("Nodes/start")
+
+[node name="StoryTextLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 98.0
+offset_top = 29.0
+offset_right = -84.0
+offset_bottom = 244.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_7dm0k")
+autowrap_mode = 3
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -270.0
+offset_right = 275.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_h2yge")
+
+[node name="Nodes" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="start" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You wake up to the sound of birds chirping near your window. You turn over and contemplate how to start your day."
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_h2yge"), SubResource("Resource_1bvp3")])
+
+[node name="discord" type="Node" parent="Nodes/start"]
+script = ExtResource("1_ig7tw")
+text = "Against your better judgement you open discord to see your friends inviting you to click a link to a site they think you'll like"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_0xm2m")])
+
+[node name="open link" type="Node" parent="Nodes/start/discord"]
+script = ExtResource("1_ig7tw")
+text = "You opened the link your friends sent. The page explodes with pop ups and screaming cats when you can see past the mess on the screen theres a button. Do you click it?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_lquwl"), SubResource("Resource_7mycd")])
+metadata/_custom_type_script = "uid://c688nq8fsmev7"
+
+[node name="key" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You found a key! It's not immediately clear what the key goes to."
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_272bh")])
+
+[node name="Phone" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You decided to check your phone instead of the notifications coming from your laptop. You see messages and emails. Which do you click first?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_5vw27"), SubResource("Resource_kek77")])
+
+[node name="Email" type="Node" parent="Nodes/Phone"]
+script = ExtResource("1_ig7tw")
+text = "You check your email and you see a notification from your school saying 1st - 4th period is cancelled! That's basically the whole day and since its your birthday you take the day off from school!"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_4c57u")])
+
+[node name="Messages" type="Node" parent="Nodes/Phone"]
+script = ExtResource("1_ig7tw")
+text = "You open the messages in the form of spam texts telling you happy birthday and to look at the discord! What will you do?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_w48qg"), SubResource("Resource_vivmo")])
+metadata/_custom_type_script = "uid://c688nq8fsmev7"
+
+[node name="end_good" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You walk into your class to nothing but darkness. You step inside... All of the sudden your friends pop out from behind the door singing happy birthday! All of your class and your teacher wanted you surprise you on your birthday!"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_efxa6")])
+
+[node name="end_bad" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "As you snooze the day away happy about no school on your birthday your friends sat through 1st - 4th period waiting for you to walk into the surprise party they planned for you... BAD ENDING"
+
+[node name="invite" type="Node" parent="."]
+script = ExtResource("1_ig7tw")
+text = "You clicked the link. When you read the message it tells you to ignore the school email and come to school like normal. This seems weird what will you do>"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_dg77c"), SubResource("Resource_ycdy4")])
+metadata/_custom_type_script = "uid://c688nq8fsmev7"
